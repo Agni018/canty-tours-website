@@ -29,7 +29,7 @@ export function Header() {
   return (
     <header className={cx(styles.bar, solid && styles.solid)}>
       <div className={cx(styles.header, "wrap")}>
-        <Brand logo href="/" aria-label="Canty Tours home" />
+        <Brand href="/" aria-label="Canty Tours home" />
         <button
           type="button"
           id="menu-toggle"

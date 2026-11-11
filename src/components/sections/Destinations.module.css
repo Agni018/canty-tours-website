@@ -1,7 +1,6 @@
-.grid {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr;
-  gap: 20px;
+/* The carousel sizes its own slides; this only sets how many are in view. */
+.carousel {
+  --slides: 3;
 }
 .more {
   display: flex;
@@ -46,9 +45,6 @@
   }
 }
 @media (max-width: 800px) {
-  .grid {
-    gap: 14px;
-  }
   .more {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -59,22 +55,7 @@
     max-width: none;
   }
 }
-/* Phones: a swipeable row of full-size cards instead of cramped half-width ones. */
 @media (max-width: 540px) {
-  .grid {
-    display: flex;
-    gap: 12px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 20px;
-    margin-inline: -20px;
-    padding: 0 20px 4px;
-    scrollbar-width: none;
-  }
-  .grid > * {
-    flex: 0 0 82%;
-    scroll-snap-align: start;
-  }
   .more {
     grid-template-columns: 1fr 1fr;
     gap: 8px 20px;

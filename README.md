@@ -107,6 +107,25 @@ other.
 The site is served from a sub-path (`/canty-tours-uat`) on GitHub Pages; the workflow passes it to
 the build as `BASE_PATH`. Image paths go through `asset()` in `src/lib/utils.ts` so they include it.
 
+## Search engines
+
+The build writes what search engines read; nothing needs editing by hand when journeys change.
+
+- `robots.txt` and `sitemap.xml` (home page plus every journey, each with its photo) come from
+  `src/app/robots.ts` and `src/app/sitemap.ts`.
+- Every page names its own address as the canonical one, so filtered addresses (`?style=Family`)
+  and campaign tags count as the same page.
+- Titles, descriptions and the schema.org data (the business, the site, the journey list, the FAQ,
+  each journey's route and breadcrumb trail) are built in `src/lib/seo.ts`. The home page's title
+  and description are at the top of `src/app/layout.tsx`; the FAQ text is in `src/data/faq.ts`.
+- All of it uses the site's address, which the workflow passes to the build as `SITE_URL`. Only
+  the real site asks to be listed: copies on `*.github.io` and builds without `SITE_URL` are
+  marked `noindex`, so a preview never competes with it.
+
+One-time, by the owner: add the site in
+[Google Search Console](https://search.google.com/search-console) and submit
+`https://cantytours.com/sitemap.xml`, and create a Google Business Profile that links to the site.
+
 ## Content sources
 
 Routes are illustrative, with prices on request. No testimonials, performance claims, accreditation
@@ -145,6 +164,15 @@ Earlier India-wide layout references:
 - Thrillophilia https://www.thrillophilia.com/countries/india/tours : scannable journey offerings. Applied as duration, route, itinerary and side-by-side comparison.
 
 Original layout and copy; no competitor branding or proprietary descriptions copied. Earlier references checked 11 October 2026.
+
+### Logo
+
+The mark in the header, the footer and the browser tab is Canty Tours' own logo — the palm and
+kettuvallam roundel with the "Canty Tours" wordmark — traced from the vector artwork in the
+company's business card (`Canty Tours VC CRAFT PAPER New.pdf`, supplied by the owner). The paths
+live in `src/components/ui/Brand.tsx` and `src/app/icon.svg`, normalised to a 100-unit height.
+`Brand` draws both halves in `currentColor`, so the lockup follows the header from light over the
+hero photo to ink on cream; `--mark` (the roundel's height) scales the whole lockup.
 
 ### Photos
 

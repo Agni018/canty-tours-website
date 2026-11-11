@@ -1,0 +1,90 @@
+/* The track is a plain horizontal scroller with snap points, so a swipe or a trackpad moves
+   it natively; the arrows and auto-play only set scrollLeft. --slides is how many fit at
+   once, and the slides size themselves from it. */
+.carousel {
+  --slides: 3;
+  --slide-gap: 20px;
+}
+.track {
+  display: flex;
+  gap: var(--slide-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  /* Room for the cards' focus outlines, which would otherwise be clipped by the scroller.
+     The scroll padding snaps the cards inside that room, in line with the heading above. */
+  padding: 3px;
+  margin: -3px;
+  scroll-padding: 3px;
+  scrollbar-width: none;
+}
+.track::-webkit-scrollbar {
+  display: none;
+}
+.track > * {
+  flex: 0 0
+    calc((100% - (var(--slides) - 1) * var(--slide-gap)) / var(--slides));
+  scroll-snap-align: start;
+}
+/* Smooth stepping is the carousel's one animation, so it goes off with the rest of them. */
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    scroll-behavior: smooth;
+  }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+.count {
+  margin-right: auto;
+  font-size: var(--text-xs);
+  color: var(--muted);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+/* Two classes so these beat Button's own .button rule without !important. */
+.controls .round {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  gap: 0;
+  justify-content: center;
+  border-radius: 50%;
+}
+.controls .round svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 1100px) {
+  .carousel {
+    --slide-gap: 16px;
+  }
+}
+@media (max-width: 800px) {
+  .carousel {
+    --slides: 2;
+    --slide-gap: 14px;
+  }
+}
+/* Phones: one card at a time, bleeding to both edges of the screen. */
+@media (max-width: 540px) {
+  .carousel {
+    --slides: 1;
+    --slide-gap: 12px;
+  }
+  .track {
+    scroll-padding-inline: 20px;
+    margin-inline: -20px;
+    padding-inline: 20px;
+  }
+  .track > * {
+    flex-basis: 82%;
+  }
+  .controls {
+    margin-top: 14px;
+  }
+}

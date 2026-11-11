@@ -1,31 +1,6 @@
 // Destination shortcuts. `destination` must match a tour's destination or one of its places.
-
-export const keralaHighlights = [
-  {
-    destination: "Munnar",
-    name: "Munnar",
-    tagline: "MORNINGS IN THE MIST",
-    details: "Tea gardens · Hill views · Cooler days",
-    image: "munnar.jpg",
-    alt: "Green tea-covered hills in Munnar, Kerala",
-  },
-  {
-    destination: "Alappuzha",
-    name: "Alleppey",
-    tagline: "TAKE THE SLOW WAY",
-    details: "Alappuzha · Houseboats · Backwater life",
-    image: "destinations/alleppey.jpg",
-    alt: "Houseboats and palm-lined shores on the Alleppey backwaters",
-  },
-  {
-    destination: "Varkala",
-    name: "Varkala",
-    tagline: "STAY FOR THE SUNSET",
-    details: "Cliff walks · Sea air · Unhurried days",
-    image: "varkala.jpg",
-    alt: "The beach and coastal cliffs at Varkala, Kerala",
-  },
-];
+// The Kerala cards under "Discover Kerala" are not here: they are the "Where to?" places in
+// content/places, so the business can add to them in Pages CMS.
 
 export const morePlaces = [
   { destination: "Thekkady", details: "Spice country" },

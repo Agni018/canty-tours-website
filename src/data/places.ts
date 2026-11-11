@@ -9,6 +9,10 @@ export type Place = {
   tileName?: string;
   /** Filter value when it differs from the name (Alleppey matches Alappuzha routes). */
   value?: string;
+  /** Small line above the photo on the big card, e.g. MORNINGS IN THE MIST. */
+  tagline?: string;
+  /** Small line under the name on the big card, e.g. "Tea gardens · Hill views". */
+  details?: string;
   /** Region to select with the place; Kerala when omitted. */
   region?: Region;
   /** Photo path inside public/assets, e.g. "destinations/kollam.jpg". */

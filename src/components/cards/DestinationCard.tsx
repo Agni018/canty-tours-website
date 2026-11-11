@@ -4,8 +4,10 @@ import styles from "./DestinationCard.module.css";
 
 type DestinationCardProps = {
   name: string;
-  tagline: string;
-  details: string;
+  /** Small line above the photo, e.g. MORNINGS IN THE MIST. Left out when the place has none. */
+  tagline?: string;
+  /** Small line under the name, e.g. "Tea gardens · Hill views · Cooler days". */
+  details?: string;
   image: string;
   alt: string;
   onClick: () => void;
@@ -23,11 +25,11 @@ export function DestinationCard({
   return (
     <button type="button" className={styles.card} onClick={onClick}>
       <img src={asset(image)} alt={alt} loading="lazy" />
-      <span className={styles.top}>{tagline}</span>
+      {tagline && <span className={styles.top}>{tagline}</span>}
       <span className={styles.bottom}>
         <span>
           {name}
-          <small>{details}</small>
+          {details && <small>{details}</small>}
         </span>
         <span className={styles.arrow}>
           <Icon name="arrow" />

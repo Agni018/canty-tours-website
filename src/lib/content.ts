@@ -137,6 +137,8 @@ export function parsePlace(
     thumb: thumbOf(image),
     tileName: text(raw.tileName)?.split("|").join(SOFT_HYPHEN),
     value: text(raw.value),
+    tagline: text(raw.tagline)?.toUpperCase(),
+    details: text(raw.details),
     region: isRegion(region) ? region : undefined,
     credit: credit(file, raw.credit, warn),
   };

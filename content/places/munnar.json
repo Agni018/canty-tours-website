@@ -1,6 +1,8 @@
 {
   "name": "Munnar",
   "order": 40,
+  "tagline": "Mornings in the mist",
+  "details": "Tea gardens · Hill views · Cooler days",
   "image": "/assets/destinations/munnar.jpg",
   "alt": "Misty green tea gardens on the rolling hills of Munnar",
   "credit": {

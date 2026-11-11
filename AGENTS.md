@@ -51,6 +51,9 @@ npm run check    # format check + tests + build — run before every commit
 | Contact-form country codes            | `src/data/countryCodes.ts`                            |
 | Phone / WhatsApp                      | `src/data/site.ts`                                    |
 | Filtering, labels, message text       | `src/lib/journeys.ts` + `journeys.test.ts`            |
+| FAQ questions (page and search data)  | `src/data/faq.ts`                                     |
+| Titles, schema.org data, indexing     | `src/lib/seo.ts` + `seo.test.ts`                      |
+| robots.txt, sitemap.xml               | `src/app/robots.ts`, `src/app/sitemap.ts`             |
 | Generic UI (buttons, fields, dialogs) | `src/components/ui/`                                  |
 | Cards                                 | `src/components/cards/`                               |
 | Page sections                         | `src/components/sections/`                            |

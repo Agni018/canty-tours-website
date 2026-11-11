@@ -2,15 +2,25 @@
 
 import { DestinationCard } from "@/components/cards/DestinationCard";
 import { useJourneys } from "@/components/JourneyProvider";
+import { Carousel } from "@/components/ui/Carousel";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { keralaHighlights, morePlaces } from "@/data/destinations";
+import { morePlaces } from "@/data/destinations";
+import { placeValue } from "@/data/places";
 import { cx } from "@/lib/utils";
 import { Icon } from "@/components/ui/Icon";
 import styles from "./Destinations.module.css";
 
-/** Kerala destination cards; each one filters the journey grid to that place. */
+/** How long each place holds before the next slides in: long enough to read its card. */
+const READING_TIME = 5000;
+
+/**
+ * Kerala destinations as a carousel that moves itself along, one place at a time. The cards
+ * are the "Where to?" places from content/places, in the order the business sets in Pages
+ * CMS, so adding a place there adds it here. Each card filters the journey grid to it.
+ */
 export function Destinations() {
-  const { showDestination } = useJourneys();
+  const { places, showDestination } = useJourneys();
+  const kerala = places.filter((p) => (p.region ?? "Kerala") === "Kerala");
 
   return (
     <section id="destinations" className="section wrap">
@@ -31,15 +41,24 @@ export function Destinations() {
           </>
         }
       />
-      <div className={cx(styles.grid, "reveal")}>
-        {keralaHighlights.map((d) => (
+      <Carousel
+        label="Places to discover in Kerala"
+        noun="places"
+        autoplayMs={READING_TIME}
+        className={cx(styles.carousel, "reveal")}
+      >
+        {kerala.map((place) => (
           <DestinationCard
-            key={d.destination}
-            {...d}
-            onClick={() => showDestination(d.destination)}
+            key={place.name}
+            name={place.name}
+            tagline={place.tagline}
+            details={place.details}
+            image={place.image}
+            alt={place.alt}
+            onClick={() => showDestination(placeValue(place))}
           />
         ))}
-      </div>
+      </Carousel>
       <div className={cx(styles.more, "reveal")}>
         <span>A little further into Kerala</span>
         {morePlaces.map((p) => (

@@ -219,6 +219,14 @@ content:
         label: Name on the photo tile
         type: string
         description: Optional, for a very long one-word name. Put a | where it may break, e.g. Thiruvanantha|puram.
+      - name: tagline
+        label: Line above the name
+        type: string
+        description: Optional, shown in capitals on the big card under "Discover Kerala", e.g. Mornings in the mist.
+      - name: details
+        label: Line under the name
+        type: string
+        description: Optional, on the same card. A few words separated by ·, e.g. Tea gardens · Hill views · Cooler days.
       - name: image
         label: Photo
         type: image

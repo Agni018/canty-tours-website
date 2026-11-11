@@ -6,8 +6,15 @@ import { PrivacyDialog } from "@/components/overlays/PrivacyDialog";
 import { Toast } from "@/components/overlays/Toast";
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
-import { phone } from "@/data/site";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { getContent } from "@/lib/content";
+import {
+  agencySchema,
+  isIndexable,
+  siteName,
+  siteUrl,
+  websiteSchema,
+} from "@/lib/seo";
 import "./globals.css";
 
 // Self-hosted at build time by next/font (no request to Google from the visitor's browser).
@@ -22,14 +29,14 @@ const sans = Montserrat({
   variable: "--font-sans",
 });
 
-const title = "Canty Tours — Kerala holidays, at your pace";
+// The words people search with come first; search results cut titles near 60 characters and
+// descriptions near 160.
+const title = `Kerala Tour Packages & Custom Holidays | ${siteName}`;
 const description =
-  "Plan a Kerala holiday with Canty Tours: Munnar, Alleppey, Thekkady, Wayanad and the coast. Compare sample itineraries, or plan a trip across India.";
+  "Kerala tour packages shaped around you: Munnar, Alleppey houseboats, Thekkady, Wayanad and the coast. Compare sample itineraries or plan a trip across India.";
 
-// Public address of the site (e.g. https://user.github.io/repo), set by the deploy workflow.
-// Link previews (WhatsApp, social) need absolute image URLs, so builds without it leave the
-// image out rather than point at the wrong host.
-const siteUrl = process.env.SITE_URL;
+// Link previews (WhatsApp, social) need absolute image URLs, so builds without the site's
+// address (siteUrl) leave the image out rather than point at the wrong host.
 // The 960px copy: WhatsApp skips preview images much over 300 KB.
 const previewImage = {
   url: "assets/kerala-960.jpg",
@@ -39,12 +46,27 @@ const previewImage = {
 };
 
 export const metadata: Metadata = {
-  title,
+  // Other pages give their own title; the template adds the business name to it.
+  title: { default: title, template: `%s | ${siteName}` },
   description,
-  ...(siteUrl && { metadataBase: new URL(siteUrl) }),
+  applicationName: siteName,
+  category: "travel",
+  // Each page names its own address as the one to list ("./" is the page being built), so
+  // copies reached through ?filters or campaign tags count as the same page.
+  ...(siteUrl && {
+    metadataBase: new URL(`${siteUrl}/`),
+    alternates: { canonical: "./" },
+  }),
+  robots: isIndexable(siteUrl)
+    ? {
+        index: true,
+        follow: true,
+        googleBot: { "max-image-preview": "large", "max-snippet": -1 },
+      }
+    : { index: false, follow: false },
   openGraph: {
     type: "website",
-    siteName: "Canty Tours",
+    siteName,
     locale: "en_IN",
     title,
     description,
@@ -57,17 +79,6 @@ export const metadata: Metadata = {
   },
 };
 
-// Search data describing the business. Only facts shown on the site: no ratings or prices.
-const travelAgency = {
-  "@context": "https://schema.org",
-  "@type": "TravelAgency",
-  name: "Canty Tours",
-  description,
-  telephone: phone.tel,
-  areaServed: ["Kerala", "India"],
-  ...(siteUrl && { url: siteUrl, image: `${siteUrl}/assets/kerala-960.jpg` }),
-};
-
 export const viewport: Viewport = {
   themeColor: "#0b3b2e",
 };
@@ -77,13 +88,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <body>
-        <script
-          type="application/ld+json"
-          // "<" is escaped so the data can never close the script tag early.
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(travelAgency).replace(/</g, "\\u003c"),
-          }}
-        />
+        {/* Search data: the business and the site (see src/lib/seo.ts). */}
+        <JsonLd data={agencySchema(siteUrl, description)} />
+        <JsonLd data={websiteSchema(siteUrl)} />
         <JourneyProvider content={getContent()}>
           <a className="skip" href="#main">
             Skip to content

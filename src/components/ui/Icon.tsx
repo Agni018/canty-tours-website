@@ -14,6 +14,10 @@ const paths = {
   chevronRight: "m6 3 5 5-5 5",
   // ☰ menu
   menu: "M2.5 4.5h11M2.5 8h11M2.5 11.5h11",
+  // ❙❙ pause an auto-playing carousel
+  pause: "M6 3.5v9M10 3.5v9",
+  // ▶ start it again
+  play: "M5.5 3.4 12.6 8l-7.1 4.6Z",
 };
 
 type IconProps = { name: keyof typeof paths; className?: string };

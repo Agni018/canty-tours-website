@@ -1,6 +1,8 @@
 {
   "name": "Varkala",
   "order": 160,
+  "tagline": "Stay for the sunset",
+  "details": "Cliff walks · Sea air · Unhurried days",
   "image": "/assets/varkala.jpg",
   "alt": "Varkala Beach beneath the coastal cliffs",
   "credit": {

@@ -9,10 +9,17 @@ import { IntroStrip } from "@/components/sections/IntroStrip";
 import { Journeys } from "@/components/sections/Journeys";
 import { PlanSection } from "@/components/sections/PlanSection";
 import { Testimonials } from "@/components/sections/Testimonials";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { faq } from "@/data/faq";
+import { getContent } from "@/lib/content";
+import { faqSchema, journeyListSchema, siteUrl } from "@/lib/seo";
 
 export default function HomePage() {
   return (
     <>
+      {/* Search data: every journey's page, and the questions answered below. */}
+      <JsonLd data={journeyListSchema(siteUrl, getContent().tours)} />
+      <JsonLd data={faqSchema(faq)} />
       <Hero />
       <IntroStrip />
       <Destinations />
