@@ -125,7 +125,7 @@ the build as `BASE_PATH`. Image paths go through `asset()` in `src/lib/utils.ts`
 
 The build writes what search engines read; nothing needs editing by hand when journeys change.
 
-- `robots.txt` and `sitemap.xml` (home page plus every journey, each with its photo) come from
+- `robots.txt` and `sitemap.xml` (home page, `/journeys/` and every journey) come from
   `src/app/robots.ts` and `src/app/sitemap.ts`.
 - Every page names its own address as the canonical one, so filtered addresses (`?style=Family`)
   and campaign tags count as the same page.

@@ -12,16 +12,14 @@ import { PlanSection } from "@/components/sections/PlanSection";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { faq } from "@/data/faq";
-import { getContent } from "@/lib/content";
-import { faqSchema, journeyListSchema, siteUrl } from "@/lib/seo";
+import { faqSchema } from "@/lib/seo";
 
 export default function HomePage() {
   return (
     <>
-      {/* Search data: every journey's page, and the questions answered below. */}
-      <FestiveIntro />
-      <JsonLd data={journeyListSchema(siteUrl, getContent().tours)} />
+      {/* Search data: the questions answered below. */}
       <JsonLd data={faqSchema(faq)} />
+      <FestiveIntro />
       <Hero />
       <IntroStrip />
       <Destinations />

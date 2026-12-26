@@ -64,6 +64,11 @@
   flex-wrap: wrap;
   gap: 12px;
 }
+.all {
+  display: flex;
+  justify-content: center;
+  margin-top: 36px;
+}
 .section noscript p {
   text-align: center;
   padding: 24px;

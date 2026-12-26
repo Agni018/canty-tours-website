@@ -189,6 +189,11 @@ export function Journeys() {
             </Button>
           </div>
         </div>
+        <div className={styles.all}>
+          <Button href="/journeys/" variant="outline" arrow>
+            See every journey on one page
+          </Button>
+        </div>
         <noscript>
           <p>
             To filter and compare journeys, please enable JavaScript. You can

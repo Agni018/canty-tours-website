@@ -45,6 +45,7 @@ npm run check    # format check + tests + build — run before every commit
 | Content types                         | `src/data/tours.ts`, `src/data/places.ts`             |
 | Reading and checking content          | `src/lib/content.ts` + `content.test.ts`              |
 | Journey pages (one per tour)          | `src/app/journeys/[id]/page.tsx`, `JourneyDetail.tsx` |
+| All-journeys page (`/journeys/`)      | `src/app/journeys/page.tsx`, `JourneyIndex.tsx`       |
 | Testimonials (real ones only)         | `src/data/testimonials.ts`                            |
 | Dropdown options, regions, durations  | `src/data/options.ts`                                 |
 | Destination cards                     | `src/data/destinations.ts`                            |
@@ -58,9 +59,9 @@ npm run check    # format check + tests + build — run before every commit
 | Cards                                 | `src/components/cards/`                               |
 | Page sections                         | `src/components/sections/`                            |
 | Dialogs, bars, toasts                 | `src/components/overlays/`                            |
-| Content + shared page state           | `src/components/JourneyProvider.tsx`                  |
 | Christmas and New Year intro          | `src/components/festive/`                             |
 | When the intro plays, its timing      | `src/lib/festive.ts` + `festive.test.ts`              |
+| Content + shared page state           | `src/components/JourneyProvider.tsx`                  |
 | Photos                                | `public/assets/` (~1200px wide JPEG, <300 KB)         |
 
 ## Component rules

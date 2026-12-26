@@ -1,0 +1,81 @@
+/* Dark like the photo headers of other pages, so the header's light text stays readable. */
+.hero {
+  padding: 150px 0 64px;
+  background: var(--ink);
+  color: var(--on-dark);
+}
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-xs);
+  color: var(--on-dark);
+}
+.crumbs li + li::before {
+  content: "/";
+  margin-right: 8px;
+}
+.crumbs a {
+  color: var(--on-dark);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--dur-fast) var(--ease-out);
+}
+.crumbs a:hover {
+  text-decoration-color: currentColor;
+}
+.hero h1 {
+  font-size: var(--text-h1);
+  max-width: 20ch;
+}
+.hero h1 + p {
+  max-width: 40rem;
+  margin-top: 16px;
+  color: var(--on-dark-muted);
+}
+.group:nth-of-type(even) {
+  background: var(--sand);
+}
+.group h2 {
+  font-size: var(--text-h3);
+  margin-bottom: 28px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.plan {
+  text-align: center;
+}
+.plan h2 {
+  font-size: var(--text-h3);
+}
+.plan h2 + p {
+  max-width: 34rem;
+  margin: 14px auto 28px;
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    gap: 18px;
+  }
+}
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 540px) {
+  .hero {
+    padding: 110px 0 44px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}

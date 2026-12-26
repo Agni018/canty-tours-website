@@ -107,7 +107,9 @@ describe("schema.org data", () => {
       item: string;
     }[];
     expect(items.map((i) => i.name)).toEqual(["Home", "Journeys", "Tea Hills"]);
+    expect(items[1].item).toBe("https://example.com/journeys/");
     expect(items[2].item).toBe("https://example.com/journeys/hills/");
+    expect(breadcrumbSchema(base).itemListElement).toHaveLength(2);
   });
 
   it("numbers a trip's days", () => {

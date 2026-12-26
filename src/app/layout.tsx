@@ -11,6 +11,7 @@ import { getContent } from "@/lib/content";
 import {
   agencySchema,
   isIndexable,
+  previewImage,
   siteName,
   siteUrl,
   websiteSchema,
@@ -37,13 +38,6 @@ const description =
 
 // Link previews (WhatsApp, social) need absolute image URLs, so builds without the site's
 // address (siteUrl) leave the image out rather than point at the wrong host.
-// The 960px copy: WhatsApp skips preview images much over 300 KB.
-const previewImage = {
-  url: "assets/kerala-960.jpg",
-  width: 960,
-  height: 540,
-  alt: "A traditional boat on Kerala’s palm-lined backwaters",
-};
 
 export const metadata: Metadata = {
   // Other pages give their own title; the template adds the business name to it.

@@ -42,6 +42,7 @@ export function Footer() {
           <Link href="/#journeys" onClick={() => showRegion("Kerala")}>
             Kerala journey ideas
           </Link>
+          <Link href="/journeys/">All journeys</Link>
           <Link href="/#beyond-kerala">Beyond Kerala</Link>
           <Link href="/#faq">Good to know</Link>
           <Link href="/#plan">Plan your trip</Link>

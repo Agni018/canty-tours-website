@@ -112,7 +112,7 @@ export function faqSchema(
   };
 }
 
-/** Every journey with its page, so each one can be found from the home page. */
+/** Every journey with its page, for the page that lists them all. */
 export function journeyListSchema(base: string, tours: Tour[]): Schema {
   return {
     "@context": "https://schema.org",
@@ -128,12 +128,23 @@ export function journeyListSchema(base: string, tours: Tour[]): Schema {
   };
 }
 
-/** The trail shown above a journey's title: Home › Journeys › the journey. */
-export function breadcrumbSchema(base: string, t: Tour): Schema {
+/** Path of the page that lists every journey. */
+export const journeysPath = "/journeys/";
+
+/** Photo for link previews. The 960px copy: WhatsApp skips preview images much over 300 KB. */
+export const previewImage = {
+  url: "assets/kerala-960.jpg",
+  width: 960,
+  height: 540,
+  alt: "A traditional boat on Kerala’s palm-lined backwaters",
+};
+
+/** The trail shown above a page's title: Home › Journeys, then the journey on its own page. */
+export function breadcrumbSchema(base: string, t?: Tour): Schema {
   const crumbs = [
     { name: "Home", path: "/" },
-    { name: "Journeys", path: "/#journeys" },
-    { name: t.name, path: journeyPath(t.id) },
+    { name: "Journeys", path: journeysPath },
+    ...(t ? [{ name: t.name, path: journeyPath(t.id) }] : []),
   ];
   return {
     "@context": "https://schema.org",

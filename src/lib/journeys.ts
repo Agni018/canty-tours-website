@@ -261,3 +261,15 @@ export function relatedTours(tours: Tour[], t: Tour, count = 3): Tour[] {
     .slice(0, count)
     .map(({ x }) => x);
 }
+
+/** The journeys as the "all journeys" page lists them: Kerala first, then the rest of India. */
+export function journeyGroups(
+  tours: Tour[],
+): { id: string; title: string; tours: Tour[] }[] {
+  const kerala = tours.filter((t) => t.region === "Kerala");
+  const beyond = tours.filter((t) => t.region !== "Kerala");
+  return [
+    { id: "kerala", title: "Kerala journeys", tours: kerala },
+    { id: "beyond-kerala", title: "Beyond Kerala", tours: beyond },
+  ].filter((g) => g.tours.length > 0);
+}

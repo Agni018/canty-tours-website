@@ -11,6 +11,7 @@ import {
   filtersToQuery,
   highlightList,
   journeyEnquiryMessage,
+  journeyGroups,
   journeyMessage,
   journeysEyebrow,
   relatedTours,
@@ -173,6 +174,19 @@ describe("journey pages", () => {
     expect(highlightList(byId("houseboat"))).toEqual([
       "Backwater cruising",
       "Overnight houseboat",
+    ]);
+  });
+  it("lists Kerala journeys first, then the rest, without empty groups", () => {
+    const groups = journeyGroups(tours);
+    expect(groups.map((g) => g.title)).toEqual([
+      "Kerala journeys",
+      "Beyond Kerala",
+    ]);
+    expect(groups[0].tours.every((t) => t.region === "Kerala")).toBe(true);
+    expect(groups[1].tours.map((t) => t.id)).toContain("goa");
+    expect(groups.flatMap((g) => g.tours)).toHaveLength(tours.length);
+    expect(journeyGroups([byId("goa")]).map((g) => g.id)).toEqual([
+      "beyond-kerala",
     ]);
   });
   it("suggests journeys from the same region first, never the journey itself", () => {

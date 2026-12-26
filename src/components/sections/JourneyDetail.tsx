@@ -52,7 +52,7 @@ export function JourneyDetail({ tour: t, related }: JourneyDetailProps) {
                 <Link href="/">Home</Link>
               </li>
               <li>
-                <Link href="/#journeys">Journeys</Link>
+                <Link href="/journeys/">Journeys</Link>
               </li>
               <li aria-current="page">{t.name}</li>
             </ol>
