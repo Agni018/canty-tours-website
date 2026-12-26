@@ -1,3 +1,4 @@
+import { FestiveIntro } from "@/components/festive/FestiveIntro";
 import { CompareBar } from "@/components/overlays/CompareBar";
 import { CompareDialog } from "@/components/overlays/CompareDialog";
 import { Approach } from "@/components/sections/Approach";
@@ -18,6 +19,7 @@ export default function HomePage() {
   return (
     <>
       {/* Search data: every journey's page, and the questions answered below. */}
+      <FestiveIntro />
       <JsonLd data={journeyListSchema(siteUrl, getContent().tours)} />
       <JsonLd data={faqSchema(faq)} />
       <Hero />

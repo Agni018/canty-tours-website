@@ -1,0 +1,107 @@
+@keyframes drop {
+  from {
+    transform: translateY(-115%);
+  }
+}
+@keyframes liftAway {
+  to {
+    transform: translateY(-115%);
+  }
+}
+@keyframes sway {
+  from {
+    transform: rotate(-3.5deg);
+  }
+  to {
+    transform: rotate(3.5deg);
+  }
+}
+@keyframes lightUp {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.7;
+  }
+  45% {
+    opacity: 0.25;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.lantern {
+  position: absolute;
+  top: 0;
+  width: var(--size);
+  margin-left: calc(var(--size) / -2);
+  animation:
+    drop 1400ms var(--ease-out) var(--delay) backwards,
+    liftAway 800ms var(--ease-in) calc(var(--dawn) + var(--delay) / 2) forwards;
+}
+.sway {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  transform-origin: top;
+  animation: sway 2600ms ease-in-out calc(var(--delay) * -3) infinite alternate;
+}
+.string {
+  width: 1px;
+  height: var(--string);
+  background: color-mix(in srgb, var(--on-dark) 45%, transparent);
+}
+.star {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+}
+/* Light spilling into the night around the paper. */
+.glow {
+  position: absolute;
+  top: calc(var(--string) + var(--size) / 2);
+  width: calc(var(--size) * 3.4);
+  height: calc(var(--size) * 3.4);
+  margin: calc(var(--size) * -1.7) 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--paper) 62%, transparent),
+    color-mix(in srgb, var(--paper) 18%, transparent) 45%,
+    transparent
+  );
+  animation: lightUp 700ms linear calc(var(--delay) + 800ms) backwards;
+}
+
+.saffron {
+  --paper: var(--orange);
+}
+.marigold {
+  --paper: var(--marigold);
+}
+.cream {
+  --paper: var(--accent-light);
+}
+.green {
+  --paper: color-mix(in srgb, var(--ink-hover) 55%, var(--green-soft));
+}
+.lit {
+  fill: color-mix(in srgb, var(--paper) 78%, var(--on-dark));
+}
+.shade {
+  fill: color-mix(in srgb, var(--paper) 82%, var(--ink));
+}
+.streamers {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.bulb {
+  fill: var(--on-dark);
+  opacity: 0.34;
+}
+.pinhole {
+  fill: var(--on-dark);
+}

@@ -59,6 +59,8 @@ npm run check    # format check + tests + build — run before every commit
 | Page sections                         | `src/components/sections/`                            |
 | Dialogs, bars, toasts                 | `src/components/overlays/`                            |
 | Content + shared page state           | `src/components/JourneyProvider.tsx`                  |
+| Christmas and New Year intro          | `src/components/festive/`                             |
+| When the intro plays, its timing      | `src/lib/festive.ts` + `festive.test.ts`              |
 | Photos                                | `public/assets/` (~1200px wide JPEG, <300 KB)         |
 
 ## Component rules

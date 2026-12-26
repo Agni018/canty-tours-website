@@ -1,0 +1,296 @@
+/* Timeline, from --midnight and --length (set in FestiveIntro.tsx):
+   0      the backwaters at night fade up, lanterns drop in, "Merry Christmas"
+   --turn the old year appears; at --midnight it turns over and the fireworks start
+   --dawn the sky lightens, words and lanterns leave
+   --length the dialog closes and dissolves into the hero photo behind it */
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.14);
+  }
+}
+@keyframes letterIn {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em) rotate(7deg);
+  }
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+    transform: translateY(-0.35em);
+  }
+}
+@keyframes digitIn {
+  from {
+    opacity: 0;
+    transform: translateY(0.25em);
+  }
+}
+@keyframes turnOver {
+  to {
+    transform: translateY(-100%);
+  }
+}
+@keyframes sailIn {
+  from {
+    transform: translateX(-90px);
+  }
+}
+@keyframes disappear {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes shimmer {
+  from {
+    transform: translateX(-10px);
+    opacity: 0.25;
+  }
+  to {
+    transform: translateX(10px);
+    opacity: 0.8;
+  }
+}
+
+.intro {
+  --turn: calc(var(--midnight) - 900ms);
+  --dawn: calc(var(--length) - 1300ms);
+  --spark-saffron: color-mix(in srgb, var(--orange) 72%, var(--marigold));
+  position: fixed;
+  inset: 0;
+  /* The full window, scrollbar included: it goes while the intro is open (below). */
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--ink) 45%, black);
+  color: var(--on-dark);
+  opacity: 0;
+  transition:
+    opacity 900ms ease-in-out,
+    overlay 900ms allow-discrete,
+    display 900ms allow-discrete;
+}
+.intro[open] {
+  opacity: 1;
+}
+.intro:focus {
+  outline: none;
+}
+/* The dialog paints its own background, and must not dim the hero as it leaves. */
+.intro::backdrop {
+  background: none;
+}
+/* Nothing to scroll until the intro has gone. */
+html:has(.intro[open]) {
+  overflow: hidden;
+}
+
+/* Scene. .stage covers the screen exactly as the hero photo does (object-fit: cover and
+   object-position in Hero.module.css), so boat and palms sit where the photo has them. The
+   scene starts closer in and has settled into place by the time it dissolves. */
+.scene {
+  position: absolute;
+  inset: 0;
+  transform-origin: 62% 70%;
+  animation: settle var(--length) cubic-bezier(0.3, 0.6, 0.3, 1) backwards;
+}
+.stage {
+  --photo-x: 0.5;
+  --photo-y: 0.59;
+  --stage-width: max(100vw, 100vh * 16 / 9);
+  position: absolute;
+  width: var(--stage-width);
+  height: calc(var(--stage-width) * 9 / 16);
+  left: calc((100vw - var(--stage-width)) * var(--photo-x));
+  top: calc((100vh - var(--stage-width) * 9 / 16) * var(--photo-y));
+  animation: appear 900ms ease-out backwards;
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation:
+    appear 900ms ease-out backwards,
+    disappear 900ms ease-in var(--dawn) forwards;
+}
+.nightHigh {
+  stop-color: color-mix(in srgb, var(--ink) 40%, black);
+}
+.nightMid {
+  stop-color: var(--ink);
+}
+.nightLow {
+  stop-color: color-mix(in srgb, var(--ink-hover) 78%, var(--green-soft));
+}
+.waterFar {
+  stop-color: color-mix(in srgb, var(--ink-hover) 88%, var(--green-soft));
+}
+.waterNear {
+  stop-color: color-mix(in srgb, var(--ink) 50%, black);
+}
+.dawn {
+  animation: appear 1300ms ease-in-out var(--dawn) backwards;
+}
+.dawnHigh {
+  stop-color: color-mix(in srgb, var(--ink-hover) 45%, var(--green-soft));
+}
+.dawnMid {
+  stop-color: color-mix(in srgb, var(--accent-light) 60%, var(--green-soft));
+}
+.dawnLow {
+  stop-color: var(--accent-light);
+}
+.boat {
+  animation: sailIn calc(var(--length) - 400ms) cubic-bezier(0.3, 0.5, 0.3, 1)
+    backwards;
+}
+.ripples {
+  fill: none;
+  stroke: color-mix(in srgb, var(--on-dark) 26%, transparent);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  animation: shimmer 2300ms ease-in-out infinite alternate;
+}
+
+/* Lanterns */
+.lanterns {
+  --unit: clamp(56px, 13vmin, 128px);
+}
+.lanterns .lantern1 {
+  --size: calc(var(--unit) * 0.8);
+  --string: 30vh;
+  --delay: 500ms;
+  left: 9%;
+}
+.lanterns .lantern2 {
+  --size: calc(var(--unit) * 0.55);
+  --string: 11vh;
+  --delay: 300ms;
+  left: 25%;
+}
+.lanterns .lantern3 {
+  --size: var(--unit);
+  --string: 6vh;
+  --delay: 100ms;
+  left: 50%;
+}
+.lanterns .lantern4 {
+  --size: calc(var(--unit) * 0.6);
+  --string: 14vh;
+  --delay: 400ms;
+  left: 74%;
+}
+.lanterns .lantern5 {
+  --size: calc(var(--unit) * 0.85);
+  --string: 26vh;
+  --delay: 600ms;
+  left: 91%;
+}
+
+/* Words. Both greetings share one grid cell, centred in the sky. */
+.words {
+  position: absolute;
+  inset: 21vh 20px auto;
+  height: 33vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.greeting {
+  grid-area: 1 / 1;
+  font-family: var(--serif);
+  letter-spacing: var(--tracking-heading);
+  line-height: var(--leading-tight);
+  color: var(--on-dark);
+  text-shadow: 0 2px 28px color-mix(in srgb, var(--ink) 70%, black);
+}
+.greeting p {
+  color: inherit;
+}
+.christmas {
+  font-size: var(--text-display);
+  animation: leave 380ms var(--ease-in) calc(var(--turn) - 380ms) forwards;
+}
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.word > span {
+  display: inline-block;
+  animation: letterIn 900ms var(--ease-out) calc(900ms + var(--i) * 55ms)
+    backwards;
+}
+.newYear {
+  animation: leave 500ms var(--ease-in) calc(var(--dawn) + 100ms) forwards;
+}
+.digits {
+  display: flex;
+  justify-content: center;
+  font-size: clamp(6rem, 23vmin, 13rem);
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.newYear .digits {
+  color: var(--accent-light);
+}
+/* A window one digit tall onto the old digit with the new one below it. */
+.digit {
+  height: 1.1em;
+  overflow: hidden;
+  animation: digitIn 600ms var(--ease-out) var(--turn) backwards;
+}
+.digit > span {
+  display: block;
+  height: 1.1em;
+}
+.digit[data-turns] > span {
+  animation: turnOver 700ms cubic-bezier(0.6, -0.2, 0.2, 1.1)
+    calc(var(--midnight) - 250ms) forwards;
+}
+.wish {
+  font-size: var(--text-h1);
+  line-height: 1;
+  animation: digitIn 700ms var(--ease-out) calc(var(--midnight) + 250ms)
+    backwards;
+}
+
+.skip {
+  position: absolute;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  animation:
+    appear 600ms ease-out 600ms backwards,
+    disappear 500ms ease-in var(--dawn) forwards;
+}
+
+@media (max-width: 540px) {
+  /* Matches the photo's position on phones. */
+  .stage {
+    --photo-x: 0.6;
+    --photo-y: 0.5;
+  }
+  .lanterns .lantern1 {
+    --string: 20vh;
+    left: 13%;
+  }
+  .lanterns .lantern5 {
+    --string: 17vh;
+    left: 87%;
+  }
+  .lanterns .lantern2,
+  .lanterns .lantern4 {
+    display: none;
+  }
+}

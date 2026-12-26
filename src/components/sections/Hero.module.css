@@ -66,6 +66,10 @@
 .content > * {
   animation: heroIn var(--dur-reveal) var(--ease-out) backwards;
 }
+/* The copy waits for the festive intro (components/festive) to give way. */
+:global(html:has(#festive-intro[open])) .content > * {
+  animation-play-state: paused;
+}
 .content > :nth-child(1) {
   animation-delay: 100ms;
 }

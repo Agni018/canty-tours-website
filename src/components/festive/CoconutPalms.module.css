@@ -1,0 +1,17 @@
+.distant {
+  --tone: color-mix(in srgb, var(--ink) 78%, black);
+}
+.near {
+  --tone: color-mix(in srgb, var(--ink) 36%, black);
+}
+.distant,
+.near {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.bank {
+  fill: var(--tone);
+  stroke: none;
+}

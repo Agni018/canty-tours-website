@@ -1,0 +1,80 @@
+@keyframes twinkle {
+  50% {
+    opacity: 0.5;
+  }
+}
+@keyframes lap {
+  from {
+    transform: translateX(-3px);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateX(3px);
+  }
+}
+
+.roof {
+  fill: color-mix(in srgb, var(--accent-dark) 62%, var(--ink));
+}
+.thatch {
+  fill: none;
+  stroke: color-mix(in srgb, var(--accent-light) 35%, transparent);
+  stroke-width: 1;
+}
+.lampTop {
+  stop-color: var(--accent-light);
+}
+.lampLow {
+  stop-color: color-mix(in srgb, var(--marigold) 78%, var(--orange));
+}
+/* Warm light around the whole boat. */
+.halo {
+  stop-color: var(--marigold);
+  stop-opacity: 0.34;
+}
+.haloEdge {
+  stop-color: var(--marigold);
+  stop-opacity: 0;
+}
+.reflections {
+  fill: var(--marigold);
+  animation: lap 1700ms ease-in-out infinite alternate;
+}
+.wire {
+  fill: none;
+  stroke: color-mix(in srgb, var(--on-dark) 40%, transparent);
+  stroke-width: 0.6;
+}
+.rail {
+  fill: none;
+  stroke: color-mix(in srgb, var(--accent-dark) 60%, var(--ink));
+  stroke-width: 2;
+}
+.hull {
+  fill: color-mix(in srgb, var(--ink) 35%, black);
+}
+.trim {
+  fill: none;
+  stroke: color-mix(in srgb, var(--accent-light) 60%, transparent);
+  stroke-width: 1;
+}
+.tree {
+  fill: color-mix(in srgb, var(--ink-hover) 88%, var(--green-soft));
+}
+.topper {
+  fill: var(--accent-light);
+}
+.light {
+  animation: twinkle 1300ms ease-in-out infinite;
+}
+.light0 {
+  fill: var(--accent-light);
+}
+.light1 {
+  fill: color-mix(in srgb, var(--orange) 80%, var(--on-dark));
+  animation-delay: -450ms;
+}
+.light2 {
+  fill: var(--on-dark);
+  animation-delay: -900ms;
+}

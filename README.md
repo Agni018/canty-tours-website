@@ -40,6 +40,7 @@ src/
     cards/              TourCard, DestinationCard, IndiaCard
     sections/           One component per page section (Header, Hero, FinderBar, Journeys, …)
     overlays/           Dialogs, compare bar and toast
+    festive/            Christmas and New Year intro (see below)
     JourneyProvider.tsx Content plus shared state: filters (kept in the address), comparison,
                         dialogs
   data/                 Types for the content above; destinations, dropdown options, contact
@@ -94,6 +95,19 @@ Good to know:
   to `.pages.yml` as well as to the types in `src/data/` and to `src/lib/content.ts`.
 - `npm run dev` makes its list of journey pages when it starts: restart it to open the page of a
   journey added since. Everything else updates on reload.
+
+## Christmas and New Year intro
+
+From 10 December to 6 January the home page opens with a short animated greeting (about 8 seconds)
+that dissolves into the hero photo. The year is worked out from the visitor's clock, so nothing
+needs changing from one season to the next.
+
+- It plays once per browser tab, and can be skipped with the button or Escape. It doesn't play for
+  visitors who prefer reduced motion, or who follow a link to a section (`/#plan`).
+- To preview it at any time of year, add `?festive` to the address: `http://localhost:3000/?festive`.
+- The dates are in `festiveYear` and the length in `INTRO_LENGTH`, both in `src/lib/festive.ts`.
+- The scene is drawn to line up with `kerala.jpg`. If the hero photo or its position changes, update
+  `.stage` in `FestiveIntro.module.css` and the drawings to match, or the dissolve will jump.
 
 ## Deploy
 
